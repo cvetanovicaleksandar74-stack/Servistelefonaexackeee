@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <title>Servis Telefona Exacke</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f9f9f9; color:#333;}
+    header { background:#0077cc; color:white; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100;}
+    header h1 { margin:0; font-size:22px; cursor:pointer;}
+    nav a { color:white; margin-left:20px; text-decoration:none; font-weight:bold; }
+    nav a:hover { text-decoration:underline; }
+
+    .hero { background:url('https://cdn.pixabay.com/photo/2015/05/15/14/47/iphone-768044_1280.jpg') no-repeat center/cover; height:350px; display:flex; align-items:center; justify-content:center; color:white; text-align:center;}
+    .hero h2 { font-size:40px; text-shadow:0 2px 6px rgba(0,0,0,0.6); }
+    .hero button { margin-top:20px; padding:12px 25px; background:#0077cc; color:white; border:none; border-radius:6px; cursor:pointer; font-size:18px;}
+    .hero button:hover { background:#005fa3;}
+
+    .section { padding:40px 20px; max-width:1200px; margin:auto;}
+    .section h2 { text-align:center; margin-bottom:30px; font-size:28px; color:#0077cc;}
+
+    /* Shop */
+    .shop { display:grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap:20px;}
+    .product { background:white; border-radius:10px; padding:15px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    .product img { width:100%; height:200px; object-fit:contain;}
+    .product h3 { margin:10px 0;}
+    .product p { color:#444;}
+    .btn { padding:10px 18px; background:#0077cc; color:white; border:none; border-radius:6px; cursor:pointer;}
+    .btn:hover { background:#005fa3;}
+
+    /* Forms & Modals */
+    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:200; }
+    .modal-content { background:white; border-radius:10px; padding:20px; width:90%; max-width:400px; margin:10% auto; text-align:center;}
+    .close { float:right; font-size:22px; cursor:pointer; color:red; }
+
+    .form-input { width:90%; padding:8px; margin:8px 0; border:1px solid #ccc; border-radius:5px; }
+    .submit-btn { padding:10px 20px; background:green; color:white; border:none; border-radius:6px; cursor:pointer;}
+    .submit-btn:hover { background:darkgreen;}
+
+    /* Forum */
+    .messageBox { border:1px solid #ccc; padding:10px; border-radius:6px; margin-bottom:10px; background:white; }
+    .replyBox { margin-top:5px; padding:5px; background:#f1f1f1; border-radius:5px; }
+    .forum-btn { margin-top:5px; background:#ff6600; }
+
+    /* Footer */
+    footer { background:#0077cc; color:white; padding:15px; text-align:center; margin-top:40px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Servis Telefona Exacke</h1>
+  <nav>
+    <a onclick="scrollToSection('shop')">Prodaja</a>
+    <a onclick="scrollToSection('servis')">Servis</a>
+    <a onclick="scrollToSection('about')">O nama</a>
+    <a onclick="scrollToSection('contact')">Kontakt</a>
+    <a onclick="scrollToSection('forum')">Forum</a>
+    <a onclick="showModal('loginModal')">Login</a>
+    <a onclick="showModal('registerModal')">Register</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h2>Vaš pouzdan servis i prodaja telefona</h2>
+    <button onclick="scrollToSection('shop')">Pogledaj ponudu</button>
+  </div>
+</div>
+
+<!-- Shop -->
+<div class="section" id="shop">
+  <h2>Prodaja telefona i opreme</h2>
+  <div class="shop">
+    <div class="product">
+      <img src="https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-10c.jpg" alt="Redmi 10C">
+      <h3>Redmi 10C LCD</h3>
+      <p>2600 dinara</p>
+      <button class="btn" onclick="openBuyModal('Redmi 10C LCD',2600)">Naruči</button>
+    </div>
+    <div class="product">
+      <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11.jpg" alt="iPhone 11">
+      <h3>iPhone 11 Staklo</h3>
+      <p>4500 dinara</p>
+      <button class="btn" onclick="openBuyModal('iPhone 11 Staklo',4500)">Naruči</button>
+    </div>
+    <div class="product">
+      <img src="https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a14-4g.jpg" alt="Samsung A14">
+      <h3>Samsung A14 LCD</h3>
+      <p>3200 dinara</p>
+      <button class="btn" onclick="openBuyModal('Samsung A14 LCD',3200)">Naruči</button>
+    </div>
+    <div class="product">
+      <img src="https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-12.jpg" alt="Redmi Note 12">
+      <h3>Redmi Note 12 LCD</h3>
+      <p>3500 dinara</p>
+      <button class="btn" onclick="openBuyModal('Redmi Note 12 LCD',3500)">Naruči</button>
+    </div>
+  </div>
+</div>
+
+<!-- Servis -->
+<div class="section" id="servis">
+  <h2>Popravka telefona</h2>
+  <p style="text-align:center;">Izaberite kvar koji imate:</p>
+  <div style="text-align:center;">
+    <label><input type="checkbox" class="problemCheckbox" value="Ekran"> Ekran</label><br>
+    <label><input type="checkbox" class="problemCheckbox" value="Baterija"> Baterija</label><br>
+    <label><input type="checkbox" class="problemCheckbox" value="Ploča"> Ploča</label><br>
+    <label><input type="checkbox" class="problemCheckbox" value="Zvučnik"> Zvučnik</label><br>
+    <label><input type="checkbox" class="problemCheckbox" value="Kamera"> Kamera</label><br>
+    <label><input type="checkbox" class="problemCheckbox" value="Flat kabel"> Flat kabel</label><br>
+    <label><input type="checkbox" class="problemCheckbox" value="Ne znam"> Ne znam, pošaljite ga vi</label><br>
+  </div>
+  <div style="text-align:center; margin-top:15px;">
+    <button class="submit-btn" onclick="sendRepair()">Pošalji zahtev</button>
+  </div>
+  <div id="repairResult" style="margin-top:15px; text-align:center;"></div>
+</div>
+
+<!-- O nama -->
+<div class="section" id="about">
+  <h2>O nama</h2>
+  <p style="text-align:center; max-width:800px; margin:auto;">
+    Servis Telefona Exacke je specijalizovan za prodaju i popravku mobilnih telefona, laptopova i računara.
+    Naš cilj je da pružimo brz i kvalitetan servis, uz povoljne cene i garanciju na svaki rad.
+  </p>
+</div>
+
+<!-- Kontakt -->
+<div class="section" id="contact">
+  <h2>Kontakt</h2>
+  <p style="text-align:center;">
+    📍 Adresa: Ulica i broj, Grad, Srbija<br>
+    📧 Email: info@servistelefonaexacke.com<br>
+    📞 Telefon: +381 60 1234567
+  </p>
+</div>
+
+<!-- Forum -->
+<div class="section" id="forum">
+  <h2>Forum - Pitanja i Odgovori</h2>
+  <div style="max-width:800px; margin:auto;">
+    <textarea id="userMessage" class="form-input" placeholder="Postavi pitanje..."></textarea><br>
+    <button class="submit-btn" onclick="postMessage()">Objavi poruku</button>
+  </div>
+  <div id="forumMessages" style="margin-top:20px; max-width:800px; margin:auto;">
+    <!-- Ovde se prikazuju poruke -->
+  </div>
+</div>
+
+<footer>
+  © 2025 Servis Telefona Exacke - Sva prava zadržana
+</footer>
+
+<!-- Modals -->
+<div id="buyModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('buyModal')">&times;</span>
+    <h2>Naručivanje</h2>
+    <p id="buyProductName"></p>
+    <input type="text" id="buyName" class="form-input" placeholder="Ime" required>
+    <input type="text" id="buySurname" class="form-input" placeholder="Prezime" required>
+    <input type="tel" id="buyPhone" class="form-input" placeholder="Broj telefona" required>
+    <input type="email" id="buyEmail" class="form-input" placeholder="Email" required>
+    <button class="submit-btn" onclick="addToCart()">Potvrdi kupovinu</button>
+  </div>
+</div>
+
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('loginModal')">&times;</span>
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" class="form-input" placeholder="Email" required>
+    <input type="password" id="loginPassword" class="form-input" placeholder="Šifra" required>
+    <button class="submit-btn" onclick="login()">Uloguj se</button>
+  </div>
+</div>
+
+<div id="registerModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('registerModal')">&times;</span>
+    <h2>Registracija</h2>
+    <input type="text" id="regName" class="form-input" placeholder="Ime" required>
+    <input type="text" id="regSurname" class="form-input" placeholder="Prezime" required>
+    <input type="email" id="regEmail" class="form-input" placeholder="Email" required>
+    <input type="password" id="regPassword" class="form-input" placeholder="Šifra" required>
+    <button class="submit-btn" onclick="register()">Registruj se</button>
+  </div>
+</div>
+
+<script>
+  let currentProduct=''; 
+  let currentPrice=0;
+
+  function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+  function showModal(id){ document.getElementById(id).style.display='block'; }
+  function closeModal(id){ document.getElementById(id).style.display='none'; }
+
+  function openBuyModal(product, price){
+    currentProduct=product; currentPrice=price;
+    document.getElementById('buyProductName').innerText = product+" - "+price+" din";
+    showModal('buyModal');
+  }
+
+  function addToCart(){
+    let name=document.getElementById('buyName').value;
+    let surname=document.getElementById('buySurname').value;
+    let phone=document.getElementById('buyPhone').value;
+    let email=document.getElementById('buyEmail').value;
+    if(!name||!surname||!phone||!email){ alert("⚠️ Popunite sve podatke!"); return; }
+    closeModal('buyModal');
+    alert("✅ Uspešno ste naručili "+currentProduct+". Uskoro će vam stići na adresu!");
+  }
+
+  function sendRepair(){
+    let checkboxes=document.querySelectorAll('.problemCheckbox');
+    let selected=[]; checkboxes.forEach(cb=>{ if(cb.checked) selected.push(cb.value); });
+    if(selected.length===0){ alert("⚠️ Izaberite bar jedan problem!"); return; }
+    let result=document.getElementById('repairResult');
+    result.innerHTML=""; selected.forEach(item=>{
+      let div=document.createElement('div'); div.innerText=item+" ✅"; result.appendChild(div);
+    });
+    alert("✅ Vaš zahtev je poslat agentu!");
+  }
+
+  function login(){
+    let email=document.getElementById('loginEmail').value;
+    let pass=document.getElementById('loginPassword').value;
+    if(!email||!pass){ alert("⚠️ Unesite email i šifru!"); return; }
+    closeModal('loginModal');
+    alert("✅ Dobrodošli nazad, uspešno ste ulogovani!");
+  }
+
+  function register(){
+    let name=document.getElementById('regName').value;
+    let surname=document.getElementById('regSurname').value;
+    let email=document.getElementById('regEmail').value;
+    let pass=document.getElementById('regPassword').value;
+    if(!name||!surname||!email||!pass){ alert("⚠️ Popunite sva polja!"); return; }
+    closeModal('registerModal');
+    alert("✅ Uspešno ste se registrovali!");
+  }
+
+  /* Forum funkcije */
+  let messages = [];
+  function postMessage(){
+    let msg = document.getElementById('userMessage').value.trim();
+    if(!msg){ alert("⚠️ Unesite poruku!"); return; }
+    let newMsg = { text: msg, replies: [] };
+    messages.push(newMsg);
+    document.getElementById('userMessage').value="";
+    renderMessages();
+  }
+
+  function replyMessage(index){
+    let reply = prompt("Odgovor admina:");
+    if(reply){
+      messages[index].replies.push(reply);
+      renderMessages();
+    }
+  }
+
+  function renderMessages(){
+    let forum = document.getElementById('forumMessages');
+    forum.innerHTML="";
+    messages.forEach((m, i)=>{
+      let div = document.createElement('div');
+      div.className="messageBox";
+      div.innerHTML = "<b>Korisnik:</b> "+m.text;
+
+      if(m.replies.length > 0){
+        m.replies.forEach(r=>{
+          let rep = document.createElement('div');
+          rep.className="replyBox";
+          rep.innerHTML = "<b>Admin:</b> "+r;
+          div.appendChild(rep);
+        });
+      }
+
+      let btn = document.createElement('button');
+      btn.className="btn forum-btn";
+      btn.innerText="Odgovori kao Admin";
+      btn.onclick=()=>replyMessage(i);
+      div.appendChild(btn);
+
+      forum.appendChild(div);
+    });
+  }
+</script>
+
+</body>
+</html>
